@@ -44,6 +44,7 @@ import { SaveActionType } from 'src/explore/types';
 
 // Type definitions for explore state
 export interface ExploreState {
+  initialFormData?: QueryFormData;
   can_add?: boolean;
   can_download?: boolean;
   can_export_image?: boolean;
@@ -127,6 +128,10 @@ interface SetExploreControlsAction {
   formData: QueryFormData;
 }
 
+interface ResetExploreControlsAction {
+  type: typeof actions.RESET_EXPLORE_CONTROLS;
+}
+
 interface SetFormDataAction {
   type: typeof actions.SET_FORM_DATA;
   formData: QueryFormData;
@@ -199,6 +204,7 @@ type ExploreAction =
   | FetchDatasourcesStartedAction
   | SetFieldValueAction
   | SetExploreControlsAction
+  | ResetExploreControlsAction
   | SetFormDataAction
   | UpdateChartTitleAction
   | SetSaveActionAction
@@ -542,6 +548,21 @@ export default function exploreReducer(
           state as Parameters<typeof getControlsState>[0],
           typedAction.formData,
         ) as ControlStateMapping,
+      };
+    },
+    [actions.RESET_EXPLORE_CONTROLS]() {
+      if (!state.initialFormData) {
+        return state;
+      }
+
+      const form_data = { ...state.initialFormData };
+      return {
+        ...state,
+        controls: getControlsState(
+          state as Parameters<typeof getControlsState>[0],
+          form_data,
+        ) as ControlStateMapping,
+        form_data,
       };
     },
     [actions.SET_FORM_DATA]() {

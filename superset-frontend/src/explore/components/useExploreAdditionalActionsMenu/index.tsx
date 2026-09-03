@@ -75,11 +75,13 @@ import ViewQueryModal from '../controls/ViewQueryModal';
 import EmbedCodeContent from '../EmbedCodeContent';
 import { useDashboardsMenuItems } from './DashboardsSubMenu';
 import { useExploreDataExport } from './useExploreDataExport';
+import { resetExploreControls } from '../../actions/exploreActions';
 
 export const SEARCH_THRESHOLD = 10;
 
 const MENU_KEYS = {
   EDIT_PROPERTIES: 'edit_properties',
+  RESET_CHART_CONFIGURATION: 'reset_chart_configuration',
   DASHBOARDS_ADDED_TO: 'dashboards_added_to',
   DOWNLOAD_SUBMENU: 'download_submenu',
   DATA_EXPORT_OPTIONS: 'data_export_options',
@@ -599,6 +601,15 @@ export const useExploreAdditionalActionsMenu = (
 
   const menu = useMemo(() => {
     const menuItems = [];
+
+    menuItems.push({
+      key: MENU_KEYS.RESET_CHART_CONFIGURATION,
+      label: t('Reset chart configuration'),
+      onClick: () => {
+        dispatch(resetExploreControls());
+        setIsDropdownVisible(false);
+      },
+    });
 
     // Edit chart properties
     if (slice) {

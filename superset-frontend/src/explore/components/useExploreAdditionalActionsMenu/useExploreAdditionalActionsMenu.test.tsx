@@ -27,6 +27,7 @@ import {
   getExportScreenshotMenuItems,
 } from './index';
 import * as exploreUtils from 'src/explore/exploreUtils';
+import { resetExploreControls } from '../../actions/exploreActions';
 
 jest.mock('src/explore/exploreUtils', () => ({
   __esModule: true,
@@ -169,6 +170,18 @@ test('shows 413 error toast when Export Current View CSV server path fails with 
       expect.stringMatching(/The chart data is too large to download/),
     );
   });
+});
+
+test('dispatches the reset action when resetting chart configuration', async () => {
+  const { store } = render(<TestComponent {...defaultProps} />, {
+    useRedux: true,
+  });
+
+  await userEvent.click(
+    await screen.findByText('Reset chart configuration'),
+  );
+
+  expect(store.dispatch).toHaveBeenCalledWith(resetExploreControls());
 });
 
 const CHART_SELECTOR = '.panel-body .chart-container';

@@ -169,6 +169,7 @@ export const hydrateExplore =
     const exploreState = {
       // note this will add `form_data` to state,
       // which will be manipulable by future reducers.
+      initialFormData: { ...initialFormData },
       can_add: findPermission('can_write', 'Chart', user?.roles),
       can_download: granularExport
         ? findPermission('can_export_data', 'Superset', user?.roles)

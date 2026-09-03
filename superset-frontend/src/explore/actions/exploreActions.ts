@@ -122,6 +122,11 @@ export function setExploreControls(formData: QueryFormData) {
   return { type: SET_EXPLORE_CONTROLS, formData };
 }
 
+export const RESET_EXPLORE_CONTROLS = 'RESET_EXPLORE_CONTROLS';
+export function resetExploreControls() {
+  return { type: RESET_EXPLORE_CONTROLS };
+}
+
 export const SET_FORM_DATA = 'UPDATE_FORM_DATA';
 export function setFormData(formData: QueryFormData) {
   return { type: SET_FORM_DATA, formData };
@@ -301,6 +306,7 @@ export const exploreActions = {
   saveFaveStar,
   setControlValue,
   setExploreControls,
+  resetExploreControls,
   setStashFormData,
   updateChartTitle,
   createNewSlice,
