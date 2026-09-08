@@ -72,7 +72,7 @@ def get_filter(resource: KeyValueResource, key: Key) -> KeyValueFilter:
 
 
 def encode_permalink_key(key: int, salt: str) -> str:
-    obj = hashids.Hashids(salt, min_length=HASHIDS_MIN_LENGTH)
+    obj = hashids.Hashids(salt, min_length=HASHIDS_MIN_LENGTH - 1)
     return obj.encode(key)
 
 
